@@ -139,4 +139,10 @@ int strp_init(struct strparser *strp, struct sock *csk,
 	      struct strp_callbacks *cb);
 void strp_data_ready(struct strparser *strp);
 
+/* Layout of skb->cb used by sk_skb BPF programs */
+struct sk_skb_cb {
+#define SK_SKB_CB_PRIV_LEN 20
+	unsigned char data[SK_SKB_CB_PRIV_LEN];
+};
+
 #endif /* __NET_STRPARSER_H_ */

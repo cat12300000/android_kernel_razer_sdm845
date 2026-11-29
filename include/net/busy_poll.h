@@ -37,6 +37,10 @@ extern unsigned int sysctl_net_busy_poll __read_mostly;
 #define LL_FLUSH_FAILED		-1
 #define LL_FLUSH_BUSY		-2
 
+#ifndef MIN_NAPI_ID
+#define MIN_NAPI_ID ((unsigned int)(NR_CPUS + 1))
+#endif
+
 static inline bool net_busy_loop_on(void)
 {
 	return READ_ONCE(sysctl_net_busy_poll);

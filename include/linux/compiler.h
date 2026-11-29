@@ -628,4 +628,8 @@ unsigned long read_word_at_a_time(const void *addr)
  */
 #define prevent_tail_call_optimization()	mb()
 
+#ifndef __annotate_jump_table
+# define __annotate_jump_table
+#endif
+
 #endif /* __LINUX_COMPILER_H */

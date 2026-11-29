@@ -120,7 +120,7 @@ static int compute_effective_progs(struct cgroup *cgrp,
 					    &p->bpf.progs[type], node) {
 				if (!pl->prog)
 					continue;
-				progs->progs[cnt++] = pl->prog;
+				progs->items[cnt++].prog = pl->prog;
 			}
 		p = cgroup_parent(p);
 	} while (p);
@@ -424,3 +424,12 @@ int __cgroup_bpf_run_filter(struct sock *sk,
 	return ret == 1 ? 0 : -EPERM;
 }
 EXPORT_SYMBOL(__cgroup_bpf_run_filter);
+
+
+int __cgroup_bpf_run_filter_skb(struct sock *sk, struct sk_buff *skb,
+				enum bpf_attach_type type)
+{
+	return __cgroup_bpf_run_filter(sk, skb, type);
+}
+EXPORT_SYMBOL(__cgroup_bpf_run_filter_skb);
+

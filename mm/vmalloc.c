@@ -36,7 +36,7 @@
 #include <asm/uaccess.h>
 #include <asm/tlbflush.h>
 #include <asm/shmparam.h>
-
+#include <linux/set_memory.h>
 #include "internal.h"
 
 struct vfree_deferred {
@@ -1583,6 +1583,11 @@ static void __vunmap(const void *addr, int deallocate_pages)
 
 	debug_check_no_locks_freed(addr, get_vm_area_size(area));
 	debug_check_no_obj_freed(addr, get_vm_area_size(area));
+
+	if (area->flags & VM_FLUSH_RESET_PERMS) {
+		set_memory_nx((unsigned long)area->addr, area->nr_pages);
+		set_memory_rw((unsigned long)area->addr, area->nr_pages);
+	}
 
 	remove_vm_area(addr);
 	if (deallocate_pages) {
